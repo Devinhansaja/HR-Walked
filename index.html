@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#111111">
+    <title>HR Walk - Mobile Input</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DIGITAL RAIN BACKGROUND -->
+    <div class="lines">
+      <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+      <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+
+    <!-- FORM CONTAINER (Glass Effect) -->
+    <div class="input-container">
+        
+        <!-- ANIMATED TITLE -->
+        <div class="title-wrapper">
+             <h1><span class="word">HR WAL<span class="superscript">K</span></span> <span class="word">INPUT</span></h1>
+        </div>
+        
+        <div class="form-group">
+            <label>HR Member</label>
+            <select id="member">
+                <option value="" disabled selected>Select Name...</option>
+                <option value="Vishwa">Vishwa</option>
+                <option value="Manusha">Manusha</option>
+                <option value="Dulakshi">Dulakshi</option>
+                <option value="Annmary">Annmary</option>
+                <option value="Palitha">Palitha</option>
+                <option value="Dilan">Dilan</option>
+                <option value="Prabath">Prabath</option>
+                <option value="Tilesha">Tilesha</option>
+                <option value="Dulangi">Dulangi</option>
+                <option value="Vinod">Vinod</option>
+                <option value="Lahiru">Lahiru</option>
+                <option value="Sanjeewa">Sanjeewa</option>
+                <option value="Kalubowila">Kalubowila</option>
+                <option value="Kalindu">Kalindu</option>
+                <option value="Janithi">Janithi</option>
+                <option value="Peshalika">Peshalika</option>
+                <option value="Nima">Nima</option>
+                <option value="Sajani">Sajani</option>
+                <option value="Keerthi">Keerthi</option>
+                <option value="Manitha">Manitha</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Shift</label>
+            <select id="shift">
+                <option value="A">Shift A</option>
+                <option value="B">Shift B</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Line No</label>
+            <select id="line" onchange="autoSelectPlant()">
+                <option value="" disabled selected>Select Line...</option>
+                <optgroup label="BPL III Lines">
+                    <option value="201">201</option>
+                    <option value="202">202</option>
+                    <option value="203">203</option>
+                    <option value="204">204</option>
+                    <option value="205">205</option>
+                    <option value="206">206</option>
+                    <option value="207">207</option>
+                    <option value="208">208</option>
+                    <option value="209">209</option>
+                    <option value="210">210</option>
+                    <option value="212">212</option>
+                    <option value="214">214</option>
+                    <option value="215">215</option>
+                    <option value="216">216</option>
+                    <option value="Sub">Sub</option>
+                    <option value="MQA">MQA</option>
+                    <option value="RMW/FGW">RMW/FGW</option>
+                    <option value="Cutting">Cutting</option>
+                </optgroup>
+                <optgroup label="BPL II Lines">
+                    <option value="217">217</option>
+                    <option value="218">218</option>
+                    <option value="219">219</option>
+                    <option value="220">220</option>
+                    <option value="222">222</option>
+                    <option value="224">224</option>
+                    <option value="227">227</option>
+                    <option value="228">228</option>
+                    <option value="230">230</option>
+                    <option value="231">231</option>
+                    <option value="232">232</option>
+                    <option value="233">233</option>
+                    <option value="234">234</option>
+                    <option value="235">235</option>
+                    <option value="FGW">FGW</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Plant (Auto-Selected)</label>
+            <input type="text" id="plant" readonly placeholder="Select a Line first...">
+        </div>
+
+        <div style="border-top: 1px dashed rgba(255,255,255,0.3); margin: 25px 0;"></div>
+
+        <div class="form-group">
+            <label>Level (Row)</label>
+            <select id="level">
+                <option value="management">Management</option>
+                <option value="operational">Operational</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Category (Column)</label>
+            <select id="category">
+                <option value="payroll">Payroll</option>
+                <option value="admin">Admin</option>
+                <option value="er">ER</option>
+                <option value="legal">Legal & Compliance</option>
+                <option value="medical">Medical Center/H&S</option>
+                <option value="ld">L&D / Promotions</option>
+                <option value="mfg">Manufacturing</option>
+                <option value="mfgsupport">Manufacturing Support</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Question / Grievance</label>
+            <textarea id="question" rows="4" placeholder="Type here..."></textarea>
+        </div>
+
+        <button class="glow-on-hover" onclick="addNote()">Submit to Board</button>
+        
+        <!-- MATRIX FOOTER -->
+        <div class="footer-credit" style="background-color:transparent; position:relative; z-index:10;">
+            <div class="matrix-badge">
+                <div class="matrix-rain"></div>
+                <div class="matrix-text" data-text="Devin Hansaja">Devin Hansaja</div>
+            </div>
+            , Copyright © 2025 , All rights reserved
+        </div>
+        <br>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <script src="script-input.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Walk - Grievance Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="board-container">
+        <!-- Title Bar -->
+        <div class="header-title">Grievance Recording Wall</div>
+        
+        <!-- Main Table -->
+        <table>
+            <thead>
+                <!-- Top Headers -->
+                <tr>
+                    <th class="main-header" style="background:transparent; border:none;"></th>
+                    <th class="main-header" colspan="6">HR Related</th>
+                    <th class="main-header" colspan="2">Manufacturing Related</th>
+                </tr>
+                <!-- Sub Headers -->
+                <tr>
+                    <th class="main-header" style="background:transparent; border:none;"></th>
+                    <!-- HR Columns -->
+                    <th class="sub-header">Payroll</th>
+                    <th class="sub-header">Admin</th>
+                    <th class="sub-header">ER</th>
+                    <th class="sub-header">Legal & Compliance</th>
+                    <th class="sub-header">Medical / H&S</th>
+                    <th class="sub-header">L&D / Promotions</th>
+                    <!-- Mfg Columns -->
+                    <th class="sub-header">Manufacturing</th>
+                    <th class="sub-header">Mfg Support</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1: Management -->
+                <tr>
+                    <td class="row-header">Management</td>
+                    <td id="management-payroll"></td>
+                    <td id="management-admin"></td>
+                    <td id="management-er"></td>
+                    <td id="management-legal"></td>
+                    <td id="management-medical"></td>
+                    <td id="management-ld"></td>
+                    <td id="management-mfg"></td>
+                    <td id="management-mfgsupport"></td>
+                </tr>
+                <!-- Row 2: Operational -->
+                <tr>
+                    <td class="row-header">Operational</td>
+                    <td id="operational-payroll"></td>
+                    <td id="operational-admin"></td>
+                    <td id="operational-er"></td>
+                    <td id="operational-legal"></td>
+                    <td id="operational-medical"></td>
+                    <td id="operational-ld"></td>
+                    <td id="operational-mfg"></td>
+                    <td id="operational-mfgsupport"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ADMIN TOOLBAR (Download & Clear) -->
+        <div class="admin-toolbar">
+            <div class="toolbar-text">
+                <strong>History Management:</strong> Save data before resetting.
+            </div>
+            <div class="toolbar-buttons">
+                <button onclick="downloadExcel()" class="btn-download">📥 Download History</button>
+                <button onclick="clearAllData()" class="btn-clear">🗑️ Clear Board</button>
+            </div>
+        </div>
+
+        <!-- MATRIX FOOTER -->
+        <div class="footer-credit" style="background-color:transparent; position:relative; z-index:10;">
+            <div class="matrix-badge">
+                <div class="matrix-rain"></div>
+                <div class="matrix-text" data-text="Devin Hansaja">Devin Hansaja</div>
+            </div>
+            , Copyright © 2025 , All rights reserved
+        </div>
+    </div>
+
+    <!-- POPUP MODAL WINDOW -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <!-- VIEW MODE -->
+            <div id="view-mode">
+                <h2 style="color:#A0522D; border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-top:0;">Grievance Details</h2>
+                <div class="modal-row"><span class="modal-label">Question:</span><span class="modal-val" id="m-question" style="color:#d32f2f;"></span></div>
+                <div class="modal-row"><span class="modal-label">Reported By:</span><span class="modal-val" id="m-member"></span></div>
+                <div class="modal-row"><span class="modal-label">Location:</span><span class="modal-val">Plant: <span id="m-plant" style="font-weight:bold;"></span> | Line: <span id="m-line" style="font-weight:bold;"></span></span></div>
+                <div class="modal-row"><span class="modal-label">Shift:</span><span class="modal-val" id="m-shift"></span></div>
+                <div class="modal-row"><span class="modal-label">Status:</span><span class="modal-val" id="m-timer" style="padding:2px 5px; border-radius:3px;"></span></div>
+                <button class="edit-btn" onclick="enableEditMode()">✏️ Edit / Move Question</button>
+            </div>
+
+            <!-- EDIT MODE -->
+            <div id="edit-mode" style="display:none;">
+                <h3 style="color:#2196F3; margin-top:0;">Edit Question</h3>
+                <label class="modal-label-small">Question Text</label><textarea id="edit-question" rows="3" class="modal-input"></textarea>
+                <label class="modal-label-small">Level</label>
+                <select id="edit-level" class="modal-input"><option value="management">Management</option><option value="operational">Operational</option></select>
+                <label class="modal-label-small">Category</label>
+                <select id="edit-category" class="modal-input">
+                    <option value="payroll">Payroll</option><option value="admin">Admin</option><option value="er">ER</option>
+                    <option value="legal">Legal & Compliance</option><option value="medical">Medical Center/H&S</option>
+                    <option value="ld">L&D / Promotions</option><option value="mfg">Manufacturing</option><option value="mfgsupport">Manufacturing Support</option>
+                </select>
+                <div style="display:flex; gap:10px;">
+                    <div style="width:50%;"><label class="modal-label-small">Member</label><input type="text" id="edit-member" class="modal-input"></div>
+                    <div style="width:50%;"><label class="modal-label-small">Line</label><input type="text" id="edit-line" class="modal-input"></div>
+                </div>
+                <button class="save-btn" onclick="saveChanges()">💾 Save Changes</button>
+                <button style="background:transparent; color:#666; border:none; margin-top:10px; cursor:pointer; width:100%" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <!-- Script -->
+    <script src="script-board.js"></script>
+</body>
+</html>
